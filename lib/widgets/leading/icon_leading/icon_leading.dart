@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../../../config/leading_config.dart';
+import '../../../config/leading/icon/icon_leading_config.dart';
 import '../../../theme/colors/custom_colors.dart';
 
 class IconLeading extends StatelessWidget {
-  final LeadingConfig config;
+  final IconLeadingConfig config;
 
   const IconLeading({
     super.key,
@@ -16,8 +16,8 @@ class IconLeading extends StatelessWidget {
     return Container(
       width: 50,
       height: 50,
-      decoration: config.isOutlined != null ? _needsOutlinedCircle() : _coloredCircle(),
-      child: Icon(config.leadingIcon!, color: config.leadingIconColor),
+      decoration: config.isOutlined ? _needsOutlinedCircle() : _coloredCircle(),
+      child: Icon(config.icon, color: config.color),
     );
   }
 
@@ -34,9 +34,9 @@ class IconLeading extends StatelessWidget {
   BoxDecoration _coloredCircle() {
     return BoxDecoration(
       shape: BoxShape.circle,
-      color: config.leadingColor,
-      border: config.coloredBackgoundOutlineColor != null
-          ? Border.all(width: 1.6, color: config.coloredBackgoundOutlineColor!)
+      color: config.backgroundColor,
+      border: config.coloredBackgroundOutlineColor != null
+          ? Border.all(width: 1.6, color: config.coloredBackgroundOutlineColor!)
           : null,
     );
   }

@@ -12,26 +12,42 @@ class CustomTextStyles {
   static const double defaultTrailingIconSize = 20.0;
 
   static TextStyle get titleTile {
-    return const TextStyle(color: CustomColors.primary, fontSize: defaultTitleSize, fontWeight: FontWeight.w400);
+    return const TextStyle(
+        color: CustomColors.primary,
+        fontSize: defaultTitleSize,
+        fontWeight: FontWeight.w400);
   }
 
   static TextStyle get subtitleTile {
-    return const TextStyle(color: CustomColors.secondary, fontSize: defaultSubtitleSize, fontWeight: FontWeight.w400);
+    return const TextStyle(
+        color: CustomColors.secondary,
+        fontSize: defaultSubtitleSize,
+        fontWeight: FontWeight.w400);
   }
 
   static TextStyle get caption {
-    return const TextStyle(color: CustomColors.secondary, fontSize: defaultCaptionSize, fontWeight: FontWeight.w400);
+    return const TextStyle(
+        color: CustomColors.secondary,
+        fontSize: defaultCaptionSize,
+        fontWeight: FontWeight.w400);
   }
 
   static TextStyle get outlinedBall {
-    return const TextStyle(color: CustomColors.primary, fontSize: defaultLeadingTextSize, fontWeight: FontWeight.w400);
+    return const TextStyle(
+        color: CustomColors.primary,
+        fontSize: defaultLeadingTextSize,
+        fontWeight: FontWeight.w400);
   }
 
   static TextStyle get filledBall {
-    return const TextStyle(color: CustomColors.white, fontSize: defaultTitleSize, fontWeight: FontWeight.w400);
+    return const TextStyle(
+        color: CustomColors.white,
+        fontSize: defaultTitleSize,
+        fontWeight: FontWeight.w400);
   }
 
-  static TextStyle customListTileUnderSubtitleLeftColor(Color? color, bool? fontWeightBold) {
+  static TextStyle customListTileUnderSubtitleLeftColor(
+      Color? color, bool? fontWeightBold) {
     return TextStyle(
       color: color ?? CustomColors.primary,
       fontSize: defaultCaptionSize,
@@ -39,7 +55,8 @@ class CustomTextStyles {
     );
   }
 
-  static TextStyle customListTileUnderSubtitleRightColor(Color color, bool? fontWeightBold) {
+  static TextStyle customListTileUnderSubtitleRightColor(
+      Color color, bool? fontWeightBold) {
     return TextStyle(
       color: color,
       fontSize: defaultCaptionSize,

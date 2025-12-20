@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../config/content_config.dart';
-import '../../config/leading_config.dart';
+import '../../config/content/content_config.dart';
+import '../../config/leading/leading_config.dart';
 import 'over_title_row/over_title_row.dart';
 import 'subtitle_widget/subtitle_widget.dart';
 import 'title_widget/title_widget.dart';

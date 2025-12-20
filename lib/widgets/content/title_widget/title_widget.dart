@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../config/content_config.dart';
-import '../../../config/leading_config.dart';
+import '../../../config/content/content_config.dart';
+import '../../../config/leading/leading_config.dart';
 import '../../../theme/styles/custom_text_styles.dart';
 
 class TitleWidget extends StatelessWidget {
@@ -21,22 +21,28 @@ class TitleWidget extends StatelessWidget {
         Container(
           width: MediaQuery.of(context).size.width,
           margin: EdgeInsets.only(
-            left: leadingConfig?.leadingText == null &&
-                    leadingConfig?.leadingIcon == null &&
-                    config.underSubtitleLeft == null &&
-                    config.underSubtitleRight == null
+            left: leadingConfig?.text == null &&
+                    leadingConfig?.icon == null &&
+                    config.underSubtitle?.left == null &&
+                    config.underSubtitle?.right == null
                 ? 0
                 : 10,
-            top: config.overTitleLeft == null && config.overTitleRight == null ? 0 : 5,
+            top: config.overTitle?.left == null &&
+                    config.overTitle?.right == null
+                ? 0
+                : 5,
           ),
           child: Text(
-            config.title ?? '',
-            overflow: config.titleOverFlow,
-            maxLines: config.needsTitleTwoLined != null ? 2 : 1,
+            config.title?.text ?? '',
+            overflow: config.title?.overflow,
+            maxLines: config.title?.needsTwoLined != null ? 2 : 1,
             style: config.title != null
                 ? CustomTextStyles.titleTile.override(
-                    color: config.titleColor,
-                    fontWeight: config.titleBold == true ? FontWeight.bold : FontWeight.normal,
+                    color: config.title?.color,
+                    fontWeight: config.title?.bold == true
+                        ? FontWeight.bold
+                        : FontWeight.normal,
+                    fontSize: config.title?.fontSize,
                   )
                 : CustomTextStyles.titleTile,
           ),

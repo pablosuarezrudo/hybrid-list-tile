@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../config/leading_config.dart';
+import '../../../config/leading/text/text_leading_config.dart';
 import '../../../theme/colors/custom_colors.dart';
 import '../../../theme/styles/custom_text_styles.dart';
 
 class TextLeading extends StatelessWidget {
-  final LeadingConfig config;
+  final TextLeadingConfig config;
 
   const TextLeading({
     super.key,
@@ -17,12 +17,10 @@ class TextLeading extends StatelessWidget {
     return Container(
       width: 50,
       height: 50,
-      decoration: config.isOutlined != null ? _needsOutlinedCircle() : _coloredCircle(),
-      child: config.isLeadingTwoLined != null
+      decoration: config.isOutlined ? _needsOutlinedCircle() : _coloredCircle(),
+      child: config.isTwoLined
           ? _needsTwoLinedTextInCircle()
-          : config.isLeadingIcon != null
-              ? _needsIconCirclePainted()
-              : _textOneLinedCircle(),
+          : _textOneLinedCircle(),
     );
   }
 
@@ -40,8 +38,8 @@ class TextLeading extends StatelessWidget {
     return BoxDecoration(
       shape: BoxShape.circle,
       color: config.leadingColor,
-      border: config.coloredBackgoundOutlineColor != null
-          ? Border.all(width: 1.6, color: config.coloredBackgoundOutlineColor!)
+      border: config.coloredBackgroundOutlineColor != null
+          ? Border.all(width: 1.6, color: config.coloredBackgroundOutlineColor!)
           : null,
     );
   }
@@ -50,29 +48,39 @@ class TextLeading extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Flexible(
-          fit: FlexFit.tight,
-          child: Text(config.leadingText ?? '', style: CustomTextStyles.outlinedBall),
+        Text(
+          config.text,
+          style: config.color != null
+              ? CustomTextStyles.outlinedBall
+                  .copyWith(color: config.color, fontSize: config.fontSize)
+              : CustomTextStyles.outlinedBall
+                  .copyWith(fontSize: config.fontSize),
         ),
-        Flexible(
-          fit: FlexFit.tight,
-          child: Text(config.leadingTextLineTwo ?? '', style: CustomTextStyles.outlinedBall),
+        SizedBox(height: config.lineSpacing ?? 0.0),
+        Text(
+          config.secondLineText ?? '',
+          style: config.color != null
+              ? CustomTextStyles.outlinedBall
+                  .copyWith(color: config.color, fontSize: config.fontSize)
+              : CustomTextStyles.outlinedBall
+                  .copyWith(fontSize: config.fontSize),
         ),
       ],
     );
   }
 
-  Widget _needsIconCirclePainted() {
-    return Icon(config.leadingIcon!, color: config.leadingIconColor);
-  }
-
   Widget _textOneLinedCircle() {
     return Center(
       child: Text(
-        config.leadingText ?? '',
-        style: config.isOutlined != null && config.leadingTextColor != null
-            ? CustomTextStyles.outlinedBall.copyWith(color: config.leadingTextColor)
-            : CustomTextStyles.filledBall,
+        config.text,
+        style: config.isOutlined && config.color != null
+            ? CustomTextStyles.outlinedBall
+                .copyWith(color: config.color, fontSize: config.fontSize)
+            : config.isOutlined
+                ? CustomTextStyles.outlinedBall
+                    .copyWith(fontSize: config.fontSize)
+                : CustomTextStyles.filledBall
+                    .copyWith(fontSize: config.fontSize),
       ),
     );
   }
